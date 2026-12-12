@@ -14,12 +14,16 @@ step emit accessories
 python3 tools/make_accessories.py >/dev/null && echo "accessories ok" || fail=1
 step emit buildings
 python3 tools/make_buildings.py | tail -3 || fail=1
+step emit tiles
+python3 tools/make_tiles.py | tail -3 || fail=1
 step gates
 python3 tools/check_character.py Assets/Resources/characters/*.json || fail=1
 python3 tools/check_joint_gaps.py || fail=1
 python3 tools/check_anim.py || fail=1
 python3 tools/check_accessories.py || fail=1
 python3 tools/check_building.py Assets/Resources/buildings/*.json || fail=1
+python3 tools/check_tile.py Assets/Resources/tiles/*.json || fail=1
+python3 tools/check_tile.py --map Assets/Resources/maps/*.json || fail=1
 for f in Assets/Scripts/Characters/*.cs; do python3 tools/balance_check.py "$f" || fail=1; done
 python3 validate_scene.py | tail -1 | grep -q "ALL CHECKS PASSED" || fail=1
 if [ "${2:-}" = "capture" ]; then
